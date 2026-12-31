@@ -63,6 +63,10 @@ document.fonts.ready.then(() => {
     const tic = t => lenis.raf(t * 1000);
     gsap.ticker.add(tic); gsap.ticker.lagSmoothing(0);
 
+    // Le hero est épinglé : « Accueil » et le logo remontent à 0, pas à la position calculée de la section
+    const accueil = e => { e.preventDefault(); e.stopPropagation(); lenis.scrollTo(0); };
+    $$('a[href="#haut"]').forEach(a => a.addEventListener('click', accueil));
+
     const dessiner = (cible, vars) => $(cible) && gsap.fromTo(cible, { strokeDasharray: 1, strokeDashoffset: 1, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, ease: 'none', ...vars });
 
     if (video) {
@@ -158,7 +162,7 @@ document.fonts.ready.then(() => {
     const maj = () => ScrollTrigger.refresh();
     $$('details').forEach(d => d.addEventListener('toggle', maj));
 
-    return () => { titres.forEach(s => s.revert()); gsap.ticker.remove(tic); lenis.destroy(); $$('details').forEach(d => d.removeEventListener('toggle', maj)); };
+    return () => { titres.forEach(s => s.revert()); gsap.ticker.remove(tic); lenis.destroy(); $$('a[href="#haut"]').forEach(a => a.removeEventListener('click', accueil)); $$('details').forEach(d => d.removeEventListener('toggle', maj)); };
   });
   addEventListener('load', () => ScrollTrigger.refresh());
 });

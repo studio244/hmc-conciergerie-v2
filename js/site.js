@@ -20,7 +20,22 @@ if (video) {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { video.autoplay = false; video.pause(); }
 }
 
-if ($('form')) $('form').onsubmit = e => {
+// Barre de réservation
+const resa = $('.resa');
+if (resa) {
+  const { arrivee: a, depart: d } = resa.elements;
+  const jour = (base, n) => { const x = base ? new Date(base + 'T12:00') : new Date(); x.setDate(x.getDate() + n); return x.toLocaleDateString('sv'); };
+  a.min = jour('', 0); d.min = jour('', 1);
+  a.onchange = () => { if (!a.value) return; d.min = jour(a.value, 1); if (d.value && d.value < d.min) d.value = d.min; };
+  [a, d].forEach(i => i.addEventListener('click', () => { try { i.showPicker(); } catch { /* saisie au clavier */ } }));
+  resa.onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(resa), fr = v => v.split('-').reverse().join('/');
+    open(WA + encodeURIComponent(`Bonjour HMC, je souhaite réserver un séjour.\nPropriété : ${f.get('bien')}\nArrivée : ${fr(f.get('arrivee'))}\nDépart : ${fr(f.get('depart'))}\nVoyageurs : ${f.get('voyageurs')}`), '_blank', 'noopener');
+  };
+}
+
+if ($('#contact form')) $('#contact form').onsubmit = e => {
   e.preventDefault();
   const d = new FormData(e.target);
   open(WA + encodeURIComponent(`Bonjour HMC, je souhaite faire estimer mon bien.\nNom : ${d.get('nom')}\nLieu : ${d.get('lieu')}\nType : ${d.get('type')}\nChambres : ${d.get('chambres')}`), '_blank', 'noopener');
@@ -52,10 +67,11 @@ document.fonts.ready.then(() => {
 
     if (video) {
     // Hero : entrée, puis la vidéo se referme en cadre pendant le défilement
-    gsap.from('.hero h1, .hero-txt p, .actions', { y: 46, opacity: 0, duration: 1.1, stagger: .13, ease: 'power3.out' });
+    gsap.from('.hero h1, .hero-txt p, .actions, .resa', { y: 46, opacity: 0, duration: 1.1, stagger: .13, ease: 'power3.out' });
     dessiner('.hero .dessin', { duration: 1, delay: .9, ease: 'power2.inOut' });
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: bureau ? '+=110%' : '+=60%', pin: true, scrub: .6 } })
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: () => $('.hero').offsetHeight > innerHeight + 1 ? 'bottom bottom' : 'top top', end: bureau ? '+=110%' : '+=60%', pin: true, scrub: .6 } })
       .to('.hero-txt', { y: -140, autoAlpha: 0, duration: .4 }, 0)
+      .fromTo('.resa', { y: 0, autoAlpha: 1 }, { y: 60, autoAlpha: 0, duration: .3, immediateRender: false }, 0)
       .to('.puces, .pause', { y: 60, autoAlpha: 0, duration: .3 }, 0)
       .to('.voile', { opacity: .62, duration: 1 }, 0)
       .fromTo('.cadre', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: bureau ? 'inset(13% 9% 7% 9% round 32px)' : 'inset(12% 5% 6% 5% round 24px)', duration: 1 }, 0)

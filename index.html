@@ -39,7 +39,7 @@
 <main id="contenu">
 <section class="hero" id="haut">
   <div class="cadre">
-    <video src="video/hero-interieur.mp4" poster="video/hero-poster.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
+    <video src="video/hero-villa.mp4" poster="video/hero-poster.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
     <div class="voile"></div>
     <p class="hero-fin"><span>Vous profitez,<br><em>nous gérons.</em></span></p>
   </div>
@@ -48,6 +48,13 @@
     <p>Accueil des voyageurs, entretien, tarification, reporting : HMC s'occupe de tout, à Marrakech et en France.</p>
     <div class="actions"><a class="btn" href="#contact">Estimer mon bien <svg class="ico"><use href="#fl"/></svg></a><a class="btn verre" href="#services">Nos services <svg class="ico"><use href="#bas"/></svg></a><a class="btn verre" href="#proprietes">Voir les propriétés</a></div>
   </div>
+  <form class="resa" aria-label="Réserver un séjour">
+    <label><span>Destination</span><select name="bien"><option>Toutes les propriétés</option><optgroup label="Marrakech et environs"><option>Propriété de prestige</option><option>Domaine SAG KOOM</option><option>Domaine à Tamaslouht</option><option>Résidence de charme</option><option>Appartement moderne</option></optgroup><optgroup label="Paris"><option>Appartement haut standing</option></optgroup></select></label>
+    <label><span>Arrivée</span><input type="date" name="arrivee" required></label>
+    <label><span>Départ</span><input type="date" name="depart" required></label>
+    <label><span>Voyageurs</span><select name="voyageurs"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10 ou plus</option></select></label>
+    <button class="btn">Réserver <svg class="ico"><use href="#fl"/></svg></button>
+  </form>
   <div class="puces"><div class="file">
     <ul><li><svg class="ico"><use href="#etoffe"/></svg>Entretien et ménage</li><li><svg class="ico"><use href="#courbe"/></svg>Tarifs ajustés</li><li><svg class="ico"><use href="#feuille"/></svg>Tranquillité d'esprit</li><li><svg class="ico"><use href="#temps"/></svg>Temps retrouvé</li><li><svg class="ico"><use href="#cle"/></svg>Accueil sur place</li><li><svg class="ico"><use href="#bulle"/></svg>Assistance 24/7</li></ul>
   </div></div>
